@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sesi 11 - List Mahasiswa dengan Array JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    .form-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      background-color: #16a34a;
+      color: #ffffff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #15803d;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+    th {
+      background-color: #f1f5f9;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Sesi 11: List Mahasiswa (Array)</h2>
+    <div class="form-group">
+      <input type="text" id="inputNim" placeholder="NIM">
+      <input type="text" id="inputNama" placeholder="Nama Mahasiswa">
+      <button id="btnTambah">Tambah</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>NIM</th>
+          <th>Nama Mahasiswa</th>
+        </tr>
+      </thead>
+      <tbody id="tabelMahasiswa"></tbody>
+    </table>
+  </div>
+
+  <script>
+    // Array data awal mahasiswa
+    const daftarMahasiswa = [
+      { nim: "2401001", nama: "Fadhil Hazza" },
+      { nim: "2401002", nama: "Jefri Nichol" },
+      { nim: "2401003", nama: "Iswadinata" }
+    ];
+
+    const tbody = document.getElementById("tabelMahasiswa");
+    const inputNim = document.getElementById("inputNim");
+    const inputNama = document.getElementById("inputNama");
+    const btnTambah = document.getElementById("btnTambah");
+
+    // Fungsi untuk menampilkan isi array ke dalam tabel HTML
+    function tampilkanMahasiswa() {
+      tbody.innerHTML = "";
+
+      daftarMahasiswa.forEach(function (mhs, index) {
+        const baris = document.createElement("tr");
+        baris.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${mhs.nim}</td>
+          <td>${mhs.nama}</td>
+        `;
+        tbody.appendChild(baris);
+      });
+    }
+
+    // Event untuk menambah data baru ke dalam array
+    btnTambah.addEventListener("click", function () {
+      const nim = inputNim.value.trim();
+      const nama = inputNama.value.trim();
+
+      if (nim === "" || nama === "") {
+        alert("NIM dan Nama wajib diisi!");
+        return;
+      }
+
+      daftarMahasiswa.push({ nim: nim, nama: nama });
+      inputNim.value = "";
+      inputNama.value = "";
+      tampilkanMahasiswa();
+    });
+
+    // Render data awal saat halaman dibuka
+    tampilkanMahasiswa();
+  </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sesi 7 - Ubah Warna Background dengan JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #ffffff;
+      transition: background-color 0.3s ease;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 24px 32px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+    p {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #333333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Sesi 7: Event Click & DOM</h2>
+    <button id="btnUbahWarna">Ubah Warna Background</button>
+    <p>Warna saat ini: <strong id="kodeWarna">#ffffff</strong></p>
+  </div>
+
+  <script>
+    const daftarWarna = ["#ffffff", "#fef08a", "#bbf7d0", "#bfdbfe", "#fbcfe8", "#ddd6fe"];
+    let indeks = 0;
+
+    const tombol = document.getElementById("btnUbahWarna");
+    const teksKode = document.getElementById("kodeWarna");
+
+    tombol.addEventListener("click", function () {
+      indeks = (indeks + 1) % daftarWarna.length;
+      const warnaBaru = daftarWarna[indeks];
+
+      document.body.style.backgroundColor = warnaBaru;
+      teksKode.textContent = warnaBaru;
+    });
+  </script>
+</body>
+</html>
